@@ -22,10 +22,14 @@ SECRET_KEY = os.environ.get(
 # Automatically switches to False in production when RENDER or another host sets an env var
 DEBUG = os.environ.get("RENDER") is None and os.environ.get("DEBUG") != "False"
 
-# Allow local addresses and your eventual production domain
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".onrender.com"] 
+# Allow local addresses and your production domain
+ALLOWED_HOSTS = [
+    "localhost", 
+    "127.0.0.1", 
+    "legalbeat-api.onrender.com"
+] 
 
-# If you get your live domain name later, add it here or use an env variable:
+# Append comma-separated hosts from environment if provided
 if os.environ.get("ALLOWED_HOSTS"):
     ALLOWED_HOSTS.extend(os.environ.get("ALLOWED_HOSTS").split(","))
 
@@ -83,9 +87,10 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3001",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:3001",
+    "https://legalbeat.vercel.app",  # Production Vercel App origin
 ]
 
-# Append production frontend origin dynamically via environment variables
+# Append production frontend origin dynamically via environment variables if available
 if os.environ.get("FRONTEND_URL"):
     CORS_ALLOWED_ORIGINS.append(os.environ.get("FRONTEND_URL"))
 
